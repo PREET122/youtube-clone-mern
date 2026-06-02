@@ -297,3 +297,52 @@ button {
   padding: 6px 10px;
   background: #555;
 }
+
+.channel-page {
+  display: grid;
+  gap: 22px;
+}
+
+.channel-banner {
+  min-height: 150px;
+  padding: 28px;
+  color: white;
+  border-radius: 8px;
+  background: linear-gradient(120deg, #333, #777);
+}
+
+.channel-banner h1 {
+  margin: 0 0 10px;
+}
+
+.simple-form {
+  max-width: 720px;
+}
+
+.manage-list {
+  display: grid;
+  gap: 12px;
+}
+
+.manage-video {
+  display: grid;
+  grid-template-columns: 140px 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.manage-video img {
+  width: 140px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.manage-video h3,
+.manage-video p {
+  margin: 0 0 6px;
+}
