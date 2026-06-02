@@ -1,5 +1,6 @@
 import Video from "../models/Video.js";
 import Channel from "../models/Channel.js";
+import Comment from "../models/Comment.js";
 
 function videoQuery(req) {
   const query = {};
@@ -85,6 +86,7 @@ export async function deleteVideo(req, res) {
     return res.status(403).json({ message: "You can delete only your videos" });
   }
 
+  await Comment.deleteMany({ video: video._id });
   await video.deleteOne();
   res.json({ message: "Video deleted" });
 }
