@@ -166,3 +166,65 @@ button {
   font-size: 14px;
   margin-bottom: 4px;
 }
+
+.auth-page {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-box,
+.simple-form {
+  width: min(420px, 100%);
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.auth-box h1,
+.simple-form h1,
+.simple-form h2 {
+  margin: 0 0 8px;
+}
+
+.auth-box input,
+.simple-form input,
+.simple-form textarea,
+.simple-form select,
+.comment-form input,
+.edit-row input {
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  padding: 11px 12px;
+}
+
+.auth-box button,
+.simple-form button,
+.comment-form button,
+.edit-row button,
+.video-actions button,
+.small-actions button,
+.manage-video button {
+  border: 0;
+  background: #111;
+  color: white;
+  border-radius: 7px;
+  padding: 10px 14px;
+}
+
+.error {
+  color: #c62828;
+  margin: 0;
+}
+
+.success {
+  color: #18733d;
+  background: #e8f5ec;
+  border: 1px solid #b8dfc5;
+  padding: 10px;
+  border-radius: 7px;
+}
