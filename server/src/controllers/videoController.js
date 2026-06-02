@@ -18,6 +18,12 @@ function videoQuery(req) {
   return query;
 }
 
+function populateVideo(query) {
+  return query
+    .populate("channel", "channelName subscribers owner")
+    .populate("uploader", "username avatar");
+}
+
 export async function getVideos(req, res) {
   const videos = await Video.find(videoQuery(req))
     .populate("channel", "channelName")
@@ -28,9 +34,7 @@ export async function getVideos(req, res) {
 }
 
 export async function getVideoById(req, res) {
-  const video = await Video.findById(req.params.id)
-    .populate("channel", "channelName subscribers owner")
-    .populate("uploader", "username avatar");
+  const video = await populateVideo(Video.findById(req.params.id));
 
   if (!video) {
     return res.status(404).json({ message: "Video not found" });
@@ -39,7 +43,8 @@ export async function getVideoById(req, res) {
   video.views += 1;
   await video.save();
 
-  res.json(video);
+  const populatedVideo = await populateVideo(Video.findById(video._id));
+  res.json(populatedVideo);
 }
 
 export async function createVideo(req, res) {
@@ -115,5 +120,7 @@ export async function reactToVideo(req, res) {
   }
 
   await video.save();
-  res.json(video);
+
+  const populatedVideo = await populateVideo(Video.findById(video._id));
+  res.json(populatedVideo);
 }

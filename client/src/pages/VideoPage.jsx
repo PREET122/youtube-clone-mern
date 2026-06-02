@@ -6,7 +6,7 @@ import VideoCard from "../components/VideoCard.jsx";
 
 export default function VideoPage() {
   const { id } = useParams();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const [video, setVideo] = useState(null);
   const [comments, setComments] = useState([]);
   const [text, setText] = useState("");
@@ -14,6 +14,7 @@ export default function VideoPage() {
   const [editingText, setEditingText] = useState("");
   const [message, setMessage] = useState("");
   const [relatedVideos, setRelatedVideos] = useState([]);
+  const isSubscribed = video?.channel?.subscribers?.some((subscriberId) => subscriberId === user?._id);
 
   useEffect(() => {
     async function loadVideo() {
@@ -30,14 +31,29 @@ export default function VideoPage() {
     loadVideo();
   }, [id]);
 
+  function showApiError(error, fallback) {
+    if (error.response?.status === 401) {
+      logout();
+      setMessage("Your session expired. Please login again.");
+      return;
+    }
+
+    setMessage(error.response?.data?.message || fallback);
+  }
+
   async function react(type) {
     if (!user) {
       setMessage("Please login to like or dislike");
       return;
     }
 
-    const { data } = await api.post(`/videos/${id}/react`, { type });
-    setVideo(data);
+    try {
+      const { data } = await api.post(`/videos/${id}/react`, { type });
+      setVideo(data);
+      setMessage("");
+    } catch (error) {
+      showApiError(error, "Could not update reaction");
+    }
   }
 
   async function addComment(event) {
@@ -47,21 +63,41 @@ export default function VideoPage() {
       return;
     }
 
-    const { data } = await api.post(`/comments/${id}`, { text });
-    setComments([data, ...comments]);
-    setText("");
+    if (!text.trim()) {
+      setMessage("Write a comment first");
+      return;
+    }
+
+    try {
+      const { data } = await api.post(`/comments/${id}`, { text });
+      setComments([data, ...comments]);
+      setText("");
+      setMessage("");
+    } catch (error) {
+      showApiError(error, "Could not add comment");
+    }
   }
 
   async function saveComment(commentId) {
-    const { data } = await api.put(`/comments/${commentId}`, { text: editingText });
-    setComments(comments.map((comment) => (comment._id === commentId ? data : comment)));
-    setEditingId(null);
-    setEditingText("");
+    try {
+      const { data } = await api.put(`/comments/${commentId}`, { text: editingText });
+      setComments(comments.map((comment) => (comment._id === commentId ? data : comment)));
+      setEditingId(null);
+      setEditingText("");
+      setMessage("");
+    } catch (error) {
+      showApiError(error, "Could not save comment");
+    }
   }
 
   async function removeComment(commentId) {
-    await api.delete(`/comments/${commentId}`);
-    setComments(comments.filter((comment) => comment._id !== commentId));
+    try {
+      await api.delete(`/comments/${commentId}`);
+      setComments(comments.filter((comment) => comment._id !== commentId));
+      setMessage("");
+    } catch (error) {
+      showApiError(error, "Could not delete comment");
+    }
   }
 
   async function toggleSubscribe() {
@@ -70,8 +106,13 @@ export default function VideoPage() {
       return;
     }
 
-    const { data } = await api.post(`/channels/${video.channel._id}/subscribe`);
-    setVideo({ ...video, channel: data });
+    try {
+      const { data } = await api.post(`/channels/${video.channel._id}/subscribe`);
+      setVideo({ ...video, channel: data });
+      setMessage("");
+    } catch (error) {
+      showApiError(error, "Could not update subscription");
+    }
   }
 
   if (!video) {
@@ -94,7 +135,7 @@ export default function VideoPage() {
           </Link>
           <span>{video.channel?.subscribers?.length || 0} subscribers</span>
           {user?._id !== video.channel?.owner && (
-            <button onClick={toggleSubscribe}>Subscribe</button>
+            <button onClick={toggleSubscribe}>{isSubscribed ? "Subscribed" : "Subscribe"}</button>
           )}
         </div>
         <p>{video.description}</p>
