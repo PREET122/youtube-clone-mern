@@ -228,3 +228,72 @@ button {
   padding: 10px;
   border-radius: 7px;
 }
+
+.watch-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  padding: 24px;
+}
+
+.player-area video {
+  width: 100%;
+  max-height: 65vh;
+  background: black;
+  border-radius: 8px;
+}
+
+.player-area h1 {
+  margin: 16px 0 10px;
+  font-size: 24px;
+}
+
+.video-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.channel-name {
+  font-weight: bold;
+}
+
+.comments-box {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 18px;
+  align-self: start;
+}
+
+.comment-form,
+.edit-row {
+  display: flex;
+  gap: 8px;
+}
+
+.comment-form input,
+.edit-row input {
+  flex: 1;
+}
+
+.comment {
+  border-top: 1px solid #eee;
+  padding: 14px 0;
+}
+
+.comment p {
+  margin: 7px 0;
+}
+
+.small-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.small-actions button {
+  padding: 6px 10px;
+  background: #555;
+}
