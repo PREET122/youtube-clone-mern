@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import Header from "./components/Header.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -13,11 +14,22 @@ function PrivateRoute({ children }) {
 }
 
 function AppRoutes() {
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [searchText, setSearchText] = useState("");
+  const navigate = useNavigate();
+
   return (
     <>
-      <Header />
+      <Header
+        searchText={searchText}
+        onSearchChange={(value) => {
+          setSearchText(value);
+          navigate("/");
+        }}
+        onMenuClick={() => setSidebarOpen((open) => !open)}
+      />
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<HomePage searchText={searchText} sidebarOpen={sidebarOpen} />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/video/:id" element={<VideoPage />} />
