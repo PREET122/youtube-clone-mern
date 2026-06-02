@@ -4,12 +4,13 @@ import {
   getChannelById,
   getMyChannel
 } from "../controllers/channelController.js";
+import { asyncHandler } from "../middleware/asyncHandler.js";
 import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/", protect, createChannel);
-router.get("/mine", protect, getMyChannel);
-router.get("/:id", getChannelById);
+router.post("/", protect, asyncHandler(createChannel));
+router.get("/mine", protect, asyncHandler(getMyChannel));
+router.get("/:id", asyncHandler(getChannelById));
 
 export default router;
