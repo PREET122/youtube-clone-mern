@@ -346,3 +346,60 @@ button {
 .manage-video p {
   margin: 0 0 6px;
 }
+
+@media (max-width: 900px) {
+  .watch-page {
+    grid-template-columns: 1fr;
+  }
+
+  .comments-box {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .search-input {
+    order: 5;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .home-layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .sidebar.closed {
+    display: none;
+  }
+
+  .page,
+  .watch-page {
+    padding: 16px;
+  }
+
+  .manage-video {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .manage-video img {
+    width: 90px;
+  }
+
+  .comment-form,
+  .edit-row {
+    flex-direction: column;
+  }
+}
