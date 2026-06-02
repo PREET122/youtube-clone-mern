@@ -140,24 +140,78 @@ async function seed() {
     avatar: "https://api.dicebear.com/8.x/initials/svg?seed=John"
   });
 
-  const channel = await Channel.create({
-    channelName: "Code with John",
-    owner: john._id,
-    description: "Coding tutorials and simple tech reviews by John Doe.",
-    subscribers: []
+  const priya = await User.create({
+    username: "PriyaTech",
+    email: "priya@example.com",
+    password: "password123",
+    avatar: "https://api.dicebear.com/8.x/initials/svg?seed=Priya"
   });
 
+  const rohan = await User.create({
+    username: "RohanVlogs",
+    email: "rohan@example.com",
+    password: "password123",
+    avatar: "https://api.dicebear.com/8.x/initials/svg?seed=Rohan"
+  });
+
+  const maya = await User.create({
+    username: "MayaMusic",
+    email: "maya@example.com",
+    password: "password123",
+    avatar: "https://api.dicebear.com/8.x/initials/svg?seed=Maya"
+  });
+
+  const channels = await Channel.insertMany([
+    {
+      channelName: "Code with John",
+      owner: john._id,
+      description: "Coding tutorials and simple tech reviews by John Doe.",
+      subscribers: [priya._id, rohan._id]
+    },
+    {
+      channelName: "Priya Frontend Lab",
+      owner: priya._id,
+      description: "React, CSS and frontend practice videos.",
+      subscribers: [john._id]
+    },
+    {
+      channelName: "Rohan Student Life",
+      owner: rohan._id,
+      description: "Study routines, desk setups and student vlogs.",
+      subscribers: [john._id, priya._id]
+    },
+    {
+      channelName: "Maya Beats",
+      owner: maya._id,
+      description: "LoFi music and calm tracks for study.",
+      subscribers: [john._id, rohan._id]
+    }
+  ]);
+
+  const channelByCategory = {
+    Coding: channels[0],
+    Database: channels[0],
+    Frontend: channels[1],
+    Lifestyle: channels[2],
+    Productivity: channels[2],
+    Music: channels[3]
+  };
+
   const videos = await Video.insertMany(
-    sampleVideos.map((video) => ({
-      ...video,
-      channel: channel._id,
-      uploader: john._id
-    }))
+    sampleVideos.map((video) => {
+      const channel = channelByCategory[video.category] || channels[0];
+
+      return {
+        ...video,
+        channel: channel._id,
+        uploader: channel.owner
+      };
+    })
   );
 
   await Comment.create({
     video: videos[0]._id,
-    user: john._id,
+    user: priya._id,
     text: "This is the sample comment from the seed file."
   });
 

@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import api from "../api/api.js";
-import Sidebar from "../components/Sidebar.jsx";
 import VideoCard from "../components/VideoCard.jsx";
 
 const filters = ["All", "Coding", "Frontend", "Database", "Lifestyle", "Productivity", "Music"];
 
-export default function HomePage({ searchText, sidebarOpen }) {
+export default function HomePage({ searchText }) {
   const [videos, setVideos] = useState([]);
   const [activeFilter, setActiveFilter] = useState("All");
   const [loading, setLoading] = useState(true);
@@ -27,9 +26,7 @@ export default function HomePage({ searchText, sidebarOpen }) {
   }, [searchText, activeFilter]);
 
   return (
-    <div className="home-layout">
-      <Sidebar open={sidebarOpen} />
-      <main className="page">
+    <main className="page">
         <div className="filter-row">
           {filters.map((filter) => (
             <button
@@ -52,7 +49,6 @@ export default function HomePage({ searchText, sidebarOpen }) {
             {!videos.length && <p>No videos found.</p>}
           </section>
         )}
-      </main>
-    </div>
+    </main>
   );
 }

@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Header from "./components/Header.jsx";
+import Sidebar from "./components/Sidebar.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -28,21 +29,24 @@ function AppRoutes() {
         }}
         onMenuClick={() => setSidebarOpen((open) => !open)}
       />
-      <Routes>
-        <Route path="/" element={<HomePage searchText={searchText} sidebarOpen={sidebarOpen} />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/video/:id" element={<VideoPage />} />
-        <Route path="/channel/:id" element={<ChannelPage />} />
-        <Route
-          path="/channel"
-          element={
-            <PrivateRoute>
-              <ChannelPage />
-            </PrivateRoute>
-          }
-        />
-      </Routes>
+      <div className="app-body">
+        <Sidebar open={sidebarOpen} />
+        <Routes>
+          <Route path="/" element={<HomePage searchText={searchText} />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/video/:id" element={<VideoPage />} />
+          <Route path="/channel/:id" element={<ChannelPage />} />
+          <Route
+            path="/channel"
+            element={
+              <PrivateRoute>
+                <ChannelPage />
+              </PrivateRoute>
+            }
+          />
+        </Routes>
+      </div>
     </>
   );
 }

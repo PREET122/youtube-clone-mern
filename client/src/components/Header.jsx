@@ -13,10 +13,10 @@ export default function Header({ searchText, onSearchChange, onMenuClick }) {
   return (
     <header className="header">
       <button className="icon-button" onClick={onMenuClick} aria-label="Toggle sidebar">
-        ☰
+        Menu
       </button>
       <Link className="logo" to="/">
-        <span className="play-mark">▶</span>
+        <span className="play-mark">Play</span>
         YouTube Clone
       </Link>
       <input

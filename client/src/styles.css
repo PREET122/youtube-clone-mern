@@ -45,12 +45,12 @@ button {
 .play-mark {
   background: #e62117;
   color: white;
-  width: 30px;
+  min-width: 36px;
   height: 22px;
   display: inline-grid;
   place-items: center;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .icon-button,
@@ -82,8 +82,15 @@ button {
   padding: 24px;
 }
 
+.app-body,
 .home-layout {
   display: flex;
+  align-items: stretch;
+}
+
+.app-body > main {
+  flex: 1;
+  min-width: 0;
 }
 
 .sidebar {
@@ -102,17 +109,16 @@ button {
   overflow: hidden;
 }
 
-.sidebar button {
+.sidebar a {
   display: block;
   width: 100%;
   text-align: left;
-  border: 0;
-  background: transparent;
+  color: #111;
   padding: 11px 14px;
   border-radius: 8px;
 }
 
-.sidebar button:hover {
+.sidebar a:hover {
   background: #eee;
 }
 
