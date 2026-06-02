@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import api from "../api/api.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const blankVideo = {
   title: "",
@@ -10,16 +12,20 @@ const blankVideo = {
 };
 
 export default function ChannelPage() {
+  const { id } = useParams();
+  const { user } = useAuth();
   const [channel, setChannel] = useState(null);
   const [videos, setVideos] = useState([]);
   const [channelForm, setChannelForm] = useState({ channelName: "", description: "" });
   const [videoForm, setVideoForm] = useState(blankVideo);
   const [editingId, setEditingId] = useState(null);
   const [message, setMessage] = useState("");
+  const isPublicView = Boolean(id);
+  const isOwner = !isPublicView || channel?.owner?._id === user?._id;
 
   async function loadChannel() {
     try {
-      const { data } = await api.get("/channels/mine");
+      const { data } = await api.get(isPublicView ? `/channels/${id}` : "/channels/mine");
       setChannel(data.channel);
       setVideos(data.videos);
     } catch (error) {
@@ -29,7 +35,7 @@ export default function ChannelPage() {
 
   useEffect(() => {
     loadChannel();
-  }, []);
+  }, [id]);
 
   async function createChannel(event) {
     event.preventDefault();
@@ -72,7 +78,7 @@ export default function ChannelPage() {
     setVideos(videos.filter((video) => video._id !== id));
   }
 
-  if (!channel) {
+  if (!channel && !isPublicView) {
     return (
       <main className="page channel-page">
         <form className="simple-form" onSubmit={createChannel}>
@@ -94,17 +100,21 @@ export default function ChannelPage() {
     );
   }
 
+  if (!channel) {
+    return <main className="page">Channel not found.</main>;
+  }
+
   return (
     <main className="page channel-page">
       <section className="channel-banner">
         <h1>{channel.channelName}</h1>
         <p>{channel.description}</p>
-        <span>{channel.subscribers} subscribers</span>
+        <span>{channel.subscribers?.length || 0} subscribers</span>
       </section>
 
       {message && <p className="success">{message}</p>}
 
-      <form className="simple-form" onSubmit={submitVideo}>
+      {isOwner && <form className="simple-form" onSubmit={submitVideo}>
         <h2>{editingId ? "Edit video" : "Upload video"}</h2>
         <input
           value={videoForm.title}
@@ -141,19 +151,21 @@ export default function ChannelPage() {
           placeholder="Description"
         ></textarea>
         <button type="submit">{editingId ? "Save Video" : "Upload Video"}</button>
-      </form>
+      </form>}
 
       <section className="manage-list">
-        <h2>Your videos</h2>
+        <h2>{isOwner ? "Your videos" : "Channel videos"}</h2>
         {videos.map((video) => (
           <article key={video._id} className="manage-video">
             <img src={video.thumbnailUrl} alt={video.title} />
             <div>
-              <h3>{video.title}</h3>
+              <Link to={`/video/${video._id}`}>
+                <h3>{video.title}</h3>
+              </Link>
               <p>{video.category}</p>
             </div>
-            <button onClick={() => editVideo(video)}>Edit</button>
-            <button onClick={() => deleteVideo(video._id)}>Delete</button>
+            {isOwner && <button onClick={() => editVideo(video)}>Edit</button>}
+            {isOwner && <button onClick={() => deleteVideo(video._id)}>Delete</button>}
           </article>
         ))}
       </section>

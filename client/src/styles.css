@@ -167,6 +167,13 @@ button {
   margin-bottom: 4px;
 }
 
+.muted-link {
+  display: inline-block;
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
 .auth-page {
   min-height: calc(100vh - 64px);
   display: grid;
@@ -260,12 +267,40 @@ button {
   font-weight: bold;
 }
 
+.watch-channel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.watch-channel-row button {
+  border: 0;
+  background: #e62117;
+  color: white;
+  border-radius: 18px;
+  padding: 8px 14px;
+}
+
 .comments-box {
   background: white;
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 18px;
   align-self: start;
+}
+
+.related-box {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.related-box h2 {
+  grid-column: 1 / -1;
+  margin: 0;
 }
 
 .comment-form,

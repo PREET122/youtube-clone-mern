@@ -56,6 +56,70 @@ const sampleVideos = [
     videoUrl: "https://www.w3schools.com/html/movie.mp4",
     description: "Routes, params and navigation in React Router.",
     views: 7400
+  },
+  {
+    title: "Build a MERN Login System",
+    category: "Coding",
+    thumbnailUrl: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80",
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    description: "Register, login, password hashing and JWT in a small project.",
+    views: 9800
+  },
+  {
+    title: "CSS Grid Layout Practice",
+    category: "Frontend",
+    thumbnailUrl: "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=900&q=80",
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    description: "Making a responsive grid with simple CSS.",
+    views: 5200
+  },
+  {
+    title: "MongoDB Atlas Setup Hindi",
+    category: "Database",
+    thumbnailUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    description: "Connecting an Express app with MongoDB Atlas.",
+    views: 13400
+  },
+  {
+    title: "Best VS Code Extensions",
+    category: "Productivity",
+    thumbnailUrl: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80",
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    description: "Extensions that make coding assignments easier.",
+    views: 6800
+  },
+  {
+    title: "Simple JavaScript Interview Questions",
+    category: "Coding",
+    thumbnailUrl: "https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=900&q=80",
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    description: "Basic JS questions with beginner friendly answers.",
+    views: 17500
+  },
+  {
+    title: "Calm LoFi Study Music",
+    category: "Music",
+    thumbnailUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80",
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    description: "Background music for study and coding.",
+    views: 26100
+  },
+  {
+    title: "Day in Life of a Coding Student",
+    category: "Lifestyle",
+    thumbnailUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    description: "A simple vlog about classes, assignments and coding practice.",
+    views: 9100
+  },
+  {
+    title: "Express Middleware Explained",
+    category: "Coding",
+    thumbnailUrl: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=80",
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    description: "How middleware works in an Express backend.",
+    views: 7900
   }
 ];
 
@@ -80,7 +144,7 @@ async function seed() {
     channelName: "Code with John",
     owner: john._id,
     description: "Coding tutorials and simple tech reviews by John Doe.",
-    subscribers: 5200
+    subscribers: []
   });
 
   const videos = await Video.insertMany(

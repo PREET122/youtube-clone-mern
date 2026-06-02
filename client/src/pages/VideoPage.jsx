@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import api from "../api/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
+import VideoCard from "../components/VideoCard.jsx";
 
 export default function VideoPage() {
   const { id } = useParams();
@@ -12,15 +13,18 @@ export default function VideoPage() {
   const [editingId, setEditingId] = useState(null);
   const [editingText, setEditingText] = useState("");
   const [message, setMessage] = useState("");
+  const [relatedVideos, setRelatedVideos] = useState([]);
 
   useEffect(() => {
     async function loadVideo() {
-      const [videoResult, commentResult] = await Promise.all([
+      const [videoResult, commentResult, relatedResult] = await Promise.all([
         api.get(`/videos/${id}`),
-        api.get(`/comments/${id}`)
+        api.get(`/comments/${id}`),
+        api.get("/videos")
       ]);
       setVideo(videoResult.data);
       setComments(commentResult.data);
+      setRelatedVideos(relatedResult.data.filter((item) => item._id !== id).slice(0, 4));
     }
 
     loadVideo();
@@ -60,6 +64,16 @@ export default function VideoPage() {
     setComments(comments.filter((comment) => comment._id !== commentId));
   }
 
+  async function toggleSubscribe() {
+    if (!user) {
+      setMessage("Please login to subscribe");
+      return;
+    }
+
+    const { data } = await api.post(`/channels/${video.channel._id}/subscribe`);
+    setVideo({ ...video, channel: data });
+  }
+
   if (!video) {
     return <main className="page">Loading video...</main>;
   }
@@ -74,7 +88,15 @@ export default function VideoPage() {
           <button onClick={() => react("like")}>Like {video.likes?.length || 0}</button>
           <button onClick={() => react("dislike")}>Dislike {video.dislikes?.length || 0}</button>
         </div>
-        <p className="channel-name">{video.channel?.channelName}</p>
+        <div className="watch-channel-row">
+          <Link className="channel-name" to={`/channel/${video.channel?._id}`}>
+            {video.channel?.channelName}
+          </Link>
+          <span>{video.channel?.subscribers?.length || 0} subscribers</span>
+          {user?._id !== video.channel?.owner && (
+            <button onClick={toggleSubscribe}>Subscribe</button>
+          )}
+        </div>
         <p>{video.description}</p>
       </section>
 
@@ -115,6 +137,13 @@ export default function VideoPage() {
               </div>
             )}
           </article>
+        ))}
+      </section>
+
+      <section className="related-box">
+        <h2>More videos</h2>
+        {relatedVideos.map((item) => (
+          <VideoCard key={item._id} video={item} />
         ))}
       </section>
     </main>

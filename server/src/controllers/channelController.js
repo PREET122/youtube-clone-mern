@@ -39,3 +39,27 @@ export async function getChannelById(req, res) {
   const videos = await Video.find({ channel: channel._id }).sort({ createdAt: -1 });
   res.json({ channel, videos });
 }
+
+export async function toggleSubscribe(req, res) {
+  const channel = await Channel.findById(req.params.id);
+
+  if (!channel) {
+    return res.status(404).json({ message: "Channel not found" });
+  }
+
+  if (channel.owner.toString() === req.user._id.toString()) {
+    return res.status(400).json({ message: "You cannot subscribe to your own channel" });
+  }
+
+  const userId = req.user._id.toString();
+  const alreadySubscribed = channel.subscribers.some((id) => id.toString() === userId);
+
+  if (alreadySubscribed) {
+    channel.subscribers = channel.subscribers.filter((id) => id.toString() !== userId);
+  } else {
+    channel.subscribers.push(req.user._id);
+  }
+
+  await channel.save();
+  res.json(channel);
+}

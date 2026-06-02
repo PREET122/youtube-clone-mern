@@ -29,7 +29,7 @@ export async function getVideos(req, res) {
 
 export async function getVideoById(req, res) {
   const video = await Video.findById(req.params.id)
-    .populate("channel", "channelName subscribers")
+    .populate("channel", "channelName subscribers owner")
     .populate("uploader", "username avatar");
 
   if (!video) {
@@ -100,14 +100,17 @@ export async function reactToVideo(req, res) {
   }
 
   const userId = req.user._id.toString();
+  const alreadyLiked = video.likes.some((id) => id.toString() === userId);
+  const alreadyDisliked = video.dislikes.some((id) => id.toString() === userId);
+
   video.likes = video.likes.filter((id) => id.toString() !== userId);
   video.dislikes = video.dislikes.filter((id) => id.toString() !== userId);
 
-  if (type === "like") {
+  if (type === "like" && !alreadyLiked) {
     video.likes.push(req.user._id);
   }
 
-  if (type === "dislike") {
+  if (type === "dislike" && !alreadyDisliked) {
     video.dislikes.push(req.user._id);
   }
 

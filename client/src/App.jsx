@@ -33,6 +33,7 @@ function AppRoutes() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/video/:id" element={<VideoPage />} />
+        <Route path="/channel/:id" element={<ChannelPage />} />
         <Route
           path="/channel"
           element={
