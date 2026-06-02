@@ -1,0 +1,114 @@
+import Video from "../models/Video.js";
+import Channel from "../models/Channel.js";
+
+function videoQuery(req) {
+  const query = {};
+  const search = req.query.search?.trim();
+  const category = req.query.category?.trim();
+
+  if (search) {
+    query.title = { $regex: search, $options: "i" };
+  }
+
+  if (category && category !== "All") {
+    query.category = category;
+  }
+
+  return query;
+}
+
+export async function getVideos(req, res) {
+  const videos = await Video.find(videoQuery(req))
+    .populate("channel", "channelName")
+    .populate("uploader", "username")
+    .sort({ createdAt: -1 });
+
+  res.json(videos);
+}
+
+export async function getVideoById(req, res) {
+  const video = await Video.findById(req.params.id)
+    .populate("channel", "channelName subscribers")
+    .populate("uploader", "username avatar");
+
+  if (!video) {
+    return res.status(404).json({ message: "Video not found" });
+  }
+
+  video.views += 1;
+  await video.save();
+
+  res.json(video);
+}
+
+export async function createVideo(req, res) {
+  const channel = await Channel.findOne({ owner: req.user._id });
+
+  if (!channel) {
+    return res.status(400).json({ message: "Create a channel before uploading videos" });
+  }
+
+  const video = await Video.create({
+    ...req.body,
+    channel: channel._id,
+    uploader: req.user._id
+  });
+
+  res.status(201).json(video);
+}
+
+export async function updateVideo(req, res) {
+  const video = await Video.findById(req.params.id);
+
+  if (!video) {
+    return res.status(404).json({ message: "Video not found" });
+  }
+
+  if (video.uploader.toString() !== req.user._id.toString()) {
+    return res.status(403).json({ message: "You can edit only your videos" });
+  }
+
+  Object.assign(video, req.body);
+  await video.save();
+
+  res.json(video);
+}
+
+export async function deleteVideo(req, res) {
+  const video = await Video.findById(req.params.id);
+
+  if (!video) {
+    return res.status(404).json({ message: "Video not found" });
+  }
+
+  if (video.uploader.toString() !== req.user._id.toString()) {
+    return res.status(403).json({ message: "You can delete only your videos" });
+  }
+
+  await video.deleteOne();
+  res.json({ message: "Video deleted" });
+}
+
+export async function reactToVideo(req, res) {
+  const { type } = req.body;
+  const video = await Video.findById(req.params.id);
+
+  if (!video) {
+    return res.status(404).json({ message: "Video not found" });
+  }
+
+  const userId = req.user._id.toString();
+  video.likes = video.likes.filter((id) => id.toString() !== userId);
+  video.dislikes = video.dislikes.filter((id) => id.toString() !== userId);
+
+  if (type === "like") {
+    video.likes.push(req.user._id);
+  }
+
+  if (type === "dislike") {
+    video.dislikes.push(req.user._id);
+  }
+
+  await video.save();
+  res.json(video);
+}
